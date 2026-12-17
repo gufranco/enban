@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.9.1](https://github.com/gufranco/enban/compare/v1.9.0...v1.9.1) (2026-12-17)
+
+### Bug Fixes
+
+* **deps:** bump cross-spawn and semver ([5536163](https://github.com/gufranco/enban/commit/55361636a7c05f0a144e2e796ab964ef775ff805))
+
 # [1.9.0](https://github.com/gufranco/enban/compare/v1.8.0...v1.9.0) (2026-11-12)
 
 
