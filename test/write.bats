@@ -237,6 +237,7 @@ foreign_image() {
 @test "enban write reports a disc that does not read back as the image" {
   # Arrange
   blank_dvd
+  printf 'X' | dd of="${IMAGE}" bs=1 seek=4096 conv=notrunc 2>/dev/null
   disk_test_drive_flag corrupt
 
   # Act

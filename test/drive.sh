@@ -48,7 +48,12 @@ case " $* " in
   fi
   "${real}" "$@" || exit "$?"
   if [ "${corrupt}" = 1 ]; then
+    cp "${file}" "${file}.good"
     printf 'X' | dd of="${file}" bs=1 seek=4096 conv=notrunc 2>/dev/null
+    if cmp -s "${file}" "${file}.good"; then
+      printf 'Y' | dd of="${file}" bs=1 seek=4096 conv=notrunc 2>/dev/null
+    fi
+    rm -f "${file}.good"
   fi
   ;;
 *" -blank "*)
