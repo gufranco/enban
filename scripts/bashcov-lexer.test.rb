@@ -40,6 +40,18 @@ CLOSING_QUOTE_LINE = <<~'SH'
   }
 SH
 
+QUOTED_ARGUMENTS_AWK = <<~'SH'
+  zone() {
+    awk -v fit="${FIT}" -v high="${HIGH}" \
+      -v wide="${WIDE}" -v tall="${TALL}" '
+      function even(v) { return int(v / 2) * 2 }
+      BEGIN {
+        size = (fit == "crop") ? wide : tall
+        print even(size)
+      }'
+  }
+SH
+
 def lexed(text, hits)
   Dir.mktmpdir("bashcov-lexer") do |dir|
     path = File.join(dir, "sample.sh")
@@ -101,8 +113,17 @@ coverage = lexed(CLOSING_QUOTE_LINE, nothing_ran)
 # Assert
 check.call("a lone closing quote opens no new string", coverage[4..6], [nil, nil, nil])
 
+# Arrange
+command_ran = { 3 => 1 }
+
+# Act
+coverage = lexed(QUOTED_ARGUMENTS_AWK, command_ran)
+
+# Assert
+check.call("an awk program opened after quoted arguments shares its hit", coverage[3..7], [1, 1, 1, 1, 1])
+
 if failures.empty?
-  puts format("bashcov %<version>s lexer: 6 checks passed", version: Bashcov::VERSION)
+  puts format("bashcov %<version>s lexer: 7 checks passed", version: Bashcov::VERSION)
   exit 0
 end
 warn format("bashcov %<version>s lexer:", version: Bashcov::VERSION)
