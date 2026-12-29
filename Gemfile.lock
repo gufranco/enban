@@ -1,7 +1,7 @@
 GEM
   remote: https://rubygems.org/
   specs:
-    bashcov (4.0.2)
+    bashcov (4.0.3)
       simplecov (~> 1.1)
     prism (2.3.0)
     prism (2.3.0-aarch64-linux-gnu)
@@ -17,11 +17,11 @@ PLATFORMS
   x86_64-linux
 
 DEPENDENCIES
-  bashcov (= 4.0.2)
+  bashcov (= 4.0.3)
   simplecov (= 1.4.0)
 
 CHECKSUMS
-  bashcov (4.0.2) sha256=ca055e53a15268e5541102e58b5e08fda17b243327160ceabb54fcc76a2c9ade
+  bashcov (4.0.3) sha256=beea63c03617a4ca800e39bd81ca029ec1eb178e9da6d4920bd5130dff5c49b9
   bundler (4.0.20) sha256=7978a8ac648767f5e635bc522445b79e80a52b907a39a36c2d8085ed6bc762ae
   prism (2.3.0) sha256=1a12f07cfc8627ae13036759d3b02347752badaadd596a2e98b88d12f38d3ad3
   prism (2.3.0-aarch64-linux-gnu) sha256=ff27b3b05bed81018e58ea5f2ecf581105e1e674364317e917546146d559a4d6
